@@ -1,93 +1,329 @@
 {
-  "versao": "2026-11-30",
-  "nota": "Textos do Retrato do dinheiro, aprovados por Patricia e Gabriela (29/11, com as mudanças de 30/11). A página e o e-mail leem este arquivo. Para trocar um texto, mude só o que está entre aspas.",
+  "versao": "2026-12-07",
+  "nota": "Textos do Retrato do dinheiro, versão 2, aprovados por Ju, Patricia e Gabriela em 07/12/2026 (doc do Retrato, seção Versão 2). A página e o e-mail leem este arquivo. Para trocar um texto, mude só o que está entre aspas.",
   "email": {
-    "assunto": "Seu Retrato do dinheiro chegou",
-    "previa": "Montado a partir das suas respostas, com um passo pequeno para cada parte.",
+    "assunto": "Seu Retrato do dinheiro: por onde começar",
+    "previa": "Três passos pequenos para a sua semana e qual deles fazer primeiro.",
     "rodape": "Você recebeu este e-mail porque respondeu ao formulário da Mais do que a Conta e pediu o seu Retrato do dinheiro. Se não quiser receber novidades, responda com a palavra “sair”.",
     "endereco": "maisqueaconta@gmail.com"
   },
   "abertura": {
     "saudacao": "Obrigada por responder.",
     "paragrafos": [
-      "Este é o seu Retrato do dinheiro. Ele foi montado a partir de três respostas suas: como o dinheiro anda hoje, com quem você divide as decisões e como foram as compras do último mês.",
-      "Não é um diagnóstico. É um ponto de partida, com um passo pequeno para cada parte."
+      "Pelo que você respondeu, aqui está por onde começar: três passos pequenos, que cabem numa semana. Eles ajudam a dar uma direção ao dinheiro do mês, a decidir com mais calma, só ou a dois, e a olhar sem culpa para as compras que dão arrependimento. No fim, você vê qual deles fazer primeiro, para não ter que mudar tudo de uma vez.",
+      "É um ponto de partida, não um diagnóstico."
     ]
   },
   "secoes": [
-    { "pergunta": "p6", "rotulo": "Como o dinheiro anda hoje" },
-    { "pergunta": "p7", "rotulo": "Com quem você decide" },
-    { "pergunta": "p8", "rotulo": "As compras do último mês" }
+    {
+      "pergunta": "p6",
+      "rotulo": "Como o dinheiro anda"
+    },
+    {
+      "pergunta": "p7",
+      "rotulo": "Com quem você decide"
+    },
+    {
+      "pergunta": "p8",
+      "rotulo": "As compras do último mês"
+    }
   ],
   "blocos": {
     "S1": {
-      "titulo": "Quando a renda não fecha o mês",
-      "texto": ["Se o que entra não cobre nem as contas do mês, o problema não é falta de disciplina. Nem todo problema financeiro se resolve gastando menos."],
-      "passo": ["O primeiro passo é proteger o essencial: moradia, comida, luz, água, transporte e remédios. Anote quanto entra no mês e quanto custam só essas contas. Saber o tamanho da diferença ajuda a decidir o que pagar primeiro e mostra se o caminho passa mais pela renda do que pelos cortes."]
+      "titulo": "Primeiro, o tamanho da diferença",
+      "texto": [
+        "O problema não é falta de disciplina. Nem todo problema financeiro se resolve gastando menos."
+      ],
+      "passo": [
+        "O primeiro passo é proteger o essencial: moradia, comida, luz, água, transporte e remédios. Anote quanto entra no mês e quanto custam só essas contas."
+      ],
+      "exemplo": {
+        "titulo": "Exemplo, por mês:",
+        "linhas": [
+          [
+            "Entra",
+            "R$ 2.000",
+            ""
+          ],
+          [
+            "Essencial",
+            "R$ 2.300",
+            "moradia R$ 900, comida R$ 800, luz e água R$ 200, transporte R$ 250, remédios R$ 150"
+          ],
+          [
+            "Faltam",
+            "R$ 300",
+            ""
+          ]
+        ]
+      },
+      "passo_depois": [
+        "Saber o tamanho da diferença ajuda a decidir o que pagar primeiro e mostra se o caminho passa mais pela renda do que pelos cortes."
+      ]
     },
     "S2": {
-      "titulo": "Quando há contas em atraso",
-      "texto": ["Conta atrasada pesa duas vezes: no bolso, com juros e multa, e na vontade de nem olhar para ela."],
-      "passo": ["O primeiro passo não é renegociar tudo de uma vez. É fazer uma lista com cada dívida: o valor, quanto ela cobra de juros ou multa e o que acontece se atrasar mais. O Registrato, do Banco Central, mostra as dívidas com bancos e financeiras, mas não mostra tudo: complete com as faturas e os boletos. Com a lista na mão, dá para ver qual pesa mais e conferir se uma nova parcela cabe no mês antes de negociar."]
+      "titulo": "Uma lista antes de negociar",
+      "texto": [
+        "Conta atrasada pesa duas vezes: no bolso, com juros e multa, e na vontade de nem olhar para ela."
+      ],
+      "passo": [
+        "O primeiro passo não é renegociar tudo de uma vez. É fazer uma lista com cada dívida: o valor, quanto ela cobra de juros ou multa e o que acontece se atrasar mais."
+      ],
+      "exemplo": {
+        "titulo": "Exemplo:",
+        "linhas": [
+          [
+            "Cartão de crédito",
+            "R$ 1.200",
+            "juros todo mês, o valor cresce"
+          ],
+          [
+            "Conta de luz",
+            "R$ 180",
+            "multa e juros pelo atraso, é serviço essencial"
+          ],
+          [
+            "Dinheiro emprestado de alguém da família",
+            "R$ 500",
+            "sem juros combinados, pesa na relação"
+          ]
+        ]
+      },
+      "passo_depois": [
+        "O Registrato, do Banco Central, mostra as dívidas com bancos e financeiras, mas não mostra tudo: complete com as faturas e os boletos. Com a lista na mão, dá para ver qual pesa mais e conferir se uma nova parcela cabe no mês antes de negociar."
+      ]
     },
     "S3": {
-      "titulo": "Quando você paga tudo e chega no zero",
-      "texto": ["Pagar tudo em dia já é muita coisa. Quando o mês termina no zero, muitas vezes o dinheiro foi saindo em partes que, sozinhas, parecem pequenas."],
-      "passo": ["O primeiro passo é enxergar. Pegue o extrato do último mês e separe em três grupos: contas fixas, parcelas e gastos do dia a dia. Não é para cortar nada ainda. É para saber quanto do salário já tem dono antes de o mês começar."]
+      "titulo": "Parte do salário já tem dono",
+      "texto": [
+        "Pagar tudo em dia já é muita coisa. Quando o mês termina no zero, muitas vezes o dinheiro foi saindo em partes que, sozinhas, parecem pequenas."
+      ],
+      "passo": [
+        "O primeiro passo é enxergar. Pegue o extrato do último mês e separe em três grupos: contas fixas, parcelas e gastos do dia a dia. Não é para cortar nada ainda."
+      ],
+      "exemplo": {
+        "titulo": "Exemplo, salário de R$ 3.000:",
+        "linhas": [
+          [
+            "Contas fixas (aluguel, luz, internet, plano do celular)",
+            "R$ 1.500",
+            ""
+          ],
+          [
+            "Parcelas (geladeira, curso)",
+            "R$ 600",
+            ""
+          ],
+          [
+            "Dia a dia (mercado, Pix, lanche, aplicativo)",
+            "R$ 900",
+            ""
+          ]
+        ],
+        "fecho": "Antes de o mês começar, R$ 2.100 já tinham dono."
+      },
+      "passo_depois": []
     },
     "S4": {
-      "titulo": "Quando sobra, mas não fica guardado",
-      "texto": ["Aqui não falta dinheiro: sobra algo, mas ele não chega a virar reserva, o dinheiro guardado para o pneu furado da vida. Quando a ideia é guardar o que sobrar no fim do mês, o que fica disponível costuma ser usado."],
-      "passo": ["O primeiro passo é inverter a ordem: no dia em que o dinheiro entra, separe um valor que caiba, mesmo pequeno, longe da conta do dia a dia. O valor certo é o que você consegue manter todo mês, e não uma porcentagem que alguém definiu."]
+      "titulo": "Guardar primeiro, não no fim",
+      "texto": [
+        "Aqui não falta dinheiro: sobra algo, mas ele não chega a virar reserva, o dinheiro guardado para o pneu furado da vida. Quando a ideia é guardar o que sobrar no fim do mês, o que fica disponível costuma ser usado."
+      ],
+      "passo": [
+        "O primeiro passo é inverter a ordem: no dia em que o dinheiro entra, separe um valor que caiba, mesmo pequeno, longe da conta do dia a dia."
+      ],
+      "exemplo": {
+        "titulo": "Exemplo:",
+        "texto": "sobram uns R$ 200 no fim do mês e eles vão embora em pequenas compras. Separando R$ 100 no dia do salário, em 6 meses são R$ 600 guardados, sem contar rendimento."
+      },
+      "passo_depois": [
+        "O valor certo é o que você consegue manter todo mês, e não uma porcentagem que alguém definiu."
+      ]
     },
     "S5": {
-      "titulo": "Quando sobra e você guarda",
-      "texto": ["Você já faz a parte que mais pesa para muita gente: guardar."],
-      "passo": ["O próximo passo é dar nome a esse dinheiro: quanto é reserva para imprevistos e quanto é para um objetivo com data. Uma reserva do tamanho da sua realidade e objetivos com prazo ajudam a decidir com calma. Aqui a gente não indica onde investir. A gente ensina a entender riscos, custos e prazos, para você decidir melhor."]
+      "titulo": "Dar nome ao dinheiro guardado",
+      "texto": [
+        "Você já faz a parte que mais pesa para muita gente: guardar."
+      ],
+      "passo": [
+        "O próximo passo é dar nome a esse dinheiro: quanto é reserva para imprevistos e quanto é para um objetivo com data."
+      ],
+      "exemplo": {
+        "titulo": "Exemplo, R$ 5.000 guardados:",
+        "linhas": [
+          [
+            "Reserva para imprevistos",
+            "R$ 3.000",
+            ""
+          ],
+          [
+            "Viagem em dezembro de 2027",
+            "R$ 2.000",
+            ""
+          ]
+        ]
+      },
+      "passo_depois": [
+        "Uma reserva do tamanho da sua realidade e objetivos com prazo ajudam a decidir com calma. Aqui a gente não indica onde investir. A gente ensina a entender riscos, custos e prazos, para você decidir melhor."
+      ]
     },
     "P1": {
-      "titulo": "Quando as decisões são só suas",
-      "texto": ["Quem cuida do dinheiro por conta própria decide tudo, e muitas dessas decisões acontecem no automático: no fim do dia, pelo celular, com pressa."],
-      "passo": ["Se quiser testar nesta semana: quando aparecer um gasto que não estava nos planos, repare no que estava acontecendo e em como você estava se sentindo. Só repare, sem se cobrar."]
+      "titulo": "Decisões no automático",
+      "texto": [
+        "Quando não há com quem combinar antes, muitas decisões de dinheiro acontecem no automático: no fim do dia, pelo celular, com pressa."
+      ],
+      "passo": [
+        "Se quiser testar nesta semana: quando aparecer um gasto que não estava nos planos, repare no que estava acontecendo e em como você estava se sentindo. Só repare, sem se cobrar."
+      ]
     },
     "P2": {
-      "titulo": "Quando o dinheiro é dividido com alguém",
-      "texto": ["Quando duas pessoas dividem o dinheiro, cada uma traz o jeito que aprendeu em casa. Por isso a conversa costuma travar em “quem gastou mais?”."],
-      "passo": ["Um jeito de começar diferente: antes de olhar os números, cada pessoa responde, à parte, “o que eu aprendi sobre dinheiro em casa?”. Depois vocês conversam, um ouvindo o outro primeiro, sem procurar culpado. Não existe um jeito certo de dividir: conta junta ou separada podem funcionar."]
+      "titulo": "Cada pessoa traz o jeito de casa",
+      "texto": [
+        "Quando duas pessoas dividem o dinheiro, cada uma traz o jeito que aprendeu em casa. Por isso a conversa costuma travar em “quem gastou mais?”."
+      ],
+      "passo": [
+        "Um jeito de começar diferente: antes de olhar os números, cada pessoa responde, à parte, “o que eu aprendi sobre dinheiro em casa?”. Depois vocês conversam, um ouvindo o outro primeiro, sem procurar culpado. Não existe um jeito certo de dividir: conta junta ou separada podem funcionar."
+      ]
     },
     "A1": {
-      "titulo": "Nenhuma compra virou arrependimento",
-      "texto": ["No último mês, nenhuma compra deu arrependimento. Vale reparar no que ajudou: um mês mais tranquilo, um jeito de decidir que já funciona para você, ou as duas coisas. Isso também é informação."],
-      "passo": ["Uma pergunta para guardar para a próxima compra não planejada: eu quero esse produto ou a sensação que imagino que ele vai me dar?"]
+      "titulo": "O que ajudou também é informação",
+      "texto": [
+        "Um mês sem compras que deram arrependimento diz alguma coisa. Vale reparar no que ajudou: um mês mais tranquilo, um jeito de decidir que já funciona para você, ou as duas coisas."
+      ],
+      "passo": [
+        "Uma pergunta para guardar para a próxima compra não planejada: eu quero esse produto ou a sensação que imagino que ele vai me dar?"
+      ]
     },
     "A2": {
-      "titulo": "Uma ou duas compras que deram arrependimento",
-      "texto": ["Comprar e depois se arrepender acontece, e uma ou duas vezes no mês não dizem nada sobre quem você é. Ajuda mais olhar com curiosidade do que com culpa."],
-      "passo": ["Se quiser testar: na próxima compra que não for essencial, coloque o produto na lista de desejos e espere até o dia seguinte para decidir."]
+      "titulo": "Curiosidade em vez de culpa",
+      "texto": [
+        "Comprar e depois se arrepender acontece, e uma ou duas vezes no mês não dizem nada sobre quem você é. Ajuda mais olhar com curiosidade do que com culpa."
+      ],
+      "passo": [
+        "Se quiser testar: na próxima compra que não for essencial, coloque o produto na lista de desejos e espere até o dia seguinte para decidir."
+      ]
     },
     "A3": {
-      "titulo": "Algumas compras que deram arrependimento",
-      "texto": ["Quando o arrependimento aparece algumas vezes no mês, às vezes as compras têm algo em comum: o horário, o lugar ou como você estava antes de comprar. Achar esse ponto em comum ajuda mais do que se cobrar."],
-      "passo": ["Se quiser testar por uma semana: anote as compras não planejadas e como você se sentia antes e depois. Só para ver o que se repete, sem julgamento."]
+      "titulo": "O que as compras têm em comum",
+      "texto": [
+        "Às vezes, as compras que dão arrependimento têm algo em comum: o horário, o lugar ou como você estava antes de comprar. Achar esse ponto em comum ajuda mais do que se cobrar."
+      ],
+      "passo": [
+        "Se quiser testar por uma semana: anote as compras não planejadas e como você se sentia antes e depois. Só para ver o que se repete, sem julgamento."
+      ]
     },
     "A4": {
-      "titulo": "Muitas compras que deram arrependimento",
-      "texto": ["Quando o arrependimento aparece muitas vezes no mês, vale olhar para o que vem antes das compras, sem se culpar: o cansaço, a hora, o que estava acontecendo."],
+      "titulo": "Olhar para o que vem antes",
+      "texto": [
+        "Vale olhar para o que vem antes das compras, sem se culpar: o cansaço, a hora, o que estava acontecendo."
+      ],
       "passo": [
         "Se quiser testar por uma semana: anote as compras não planejadas e como você se sentia antes e depois.",
         "Se isso se repete, causa sofrimento ou está trazendo prejuízo para a sua vida financeira, vale conversar com uma psicóloga ou um psicólogo para entender melhor o que está acontecendo."
       ]
     }
   },
+  "juntando": {
+    "rotulo": "Juntando as respostas",
+    "rotulo_caixa": "Por onde começar",
+    "regra": "Para cada situação da pergunta 6: o primeiro texto vale para quem marcou 'Nenhuma' na pergunta 8; o segundo, para as outras respostas.",
+    "por_situacao": {
+      "S1": [
+        "J1",
+        "J2"
+      ],
+      "S2": [
+        "J1",
+        "J2"
+      ],
+      "S3": [
+        "J3",
+        "J4"
+      ],
+      "S4": [
+        "J5",
+        "J6"
+      ],
+      "S5": [
+        "J5",
+        "J6"
+      ]
+    },
+    "textos": {
+      "J1": {
+        "texto": [
+          "Agora, o que mais ajuda não está nas compras. Com as contas pesando, proteger o essencial e decidir o que pagar primeiro vem antes de qualquer outra mudança."
+        ],
+        "passo": [
+          "Se for fazer só uma coisa esta semana, comece pelo passo 1."
+        ]
+      },
+      "J2": {
+        "texto": [
+          "Quando as contas pesam, o dia também pode pesar, e uma compra pode parecer um respiro no meio do aperto. Isso não faz das compras a causa do aperto. Com as contas assim, proteger o essencial vem antes."
+        ],
+        "passo": [
+          "Se for fazer só uma coisa esta semana, comece pelo passo 1. O passo das compras pode esperar, sem culpa."
+        ]
+      },
+      "J3": {
+        "texto": [
+          "Se as compras não deram arrependimento, vale olhar primeiro para o que sai antes de qualquer decisão sua: as contas fixas e as parcelas."
+        ],
+        "passo": [
+          "Se for fazer só uma coisa esta semana, comece pelo passo 1, por esses dois grupos."
+        ]
+      },
+      "J4": {
+        "texto": [
+          "Não dá para saber, só por isso, se as compras explicam o zero no fim do mês. Mas elas aparecem num lugar do extrato: no grupo do dia a dia."
+        ],
+        "passo": [
+          "Se for fazer só uma coisa esta semana, comece pelo passo 1. Quando separar o dia a dia, marque as compras que deram arrependimento e veja quanto elas somam perto do resto. Não é para cortar nada ainda: é para enxergar."
+        ]
+      },
+      "J5": {
+        "texto": [
+          "Sobra dinheiro, e as compras não deram arrependimento: é uma boa base para dar um destino ao que sobra antes de o mês decidir por você."
+        ],
+        "passo": [
+          "Se for fazer só uma coisa esta semana, comece pelo passo 1."
+        ]
+      },
+      "J6": {
+        "texto": [
+          "Dinheiro que sobra na mesma conta do dia a dia fica à mão na hora de uma compra não planejada. Com um destino definido, ele fica mais longe dela."
+        ],
+        "passo": [
+          "Se for fazer só uma coisa esta semana, comece pelo passo 1."
+        ]
+      }
+    }
+  },
   "fechamento": {
     "frase": "Seu Retrato é um ponto de partida. As suas respostas ajudam a decidir os próximos conteúdos.",
     "chamada": "Para acompanhar, siga @maisdoqueaconta:",
     "redes": [
-      { "nome": "Instagram", "url": "https://www.instagram.com/maisdoqueaconta", "icone": "assets/redes/instagram.svg" },
-      { "nome": "TikTok", "url": "https://www.tiktok.com/@maisdoqueaconta", "icone": "assets/redes/tiktok.svg" },
-      { "nome": "YouTube", "url": "https://www.youtube.com/@maisdoqueaconta", "icone": "assets/redes/youtube.svg" }
+      {
+        "nome": "Instagram",
+        "url": "https://www.instagram.com/maisdoqueaconta",
+        "icone": "assets/redes/instagram.svg"
+      },
+      {
+        "nome": "TikTok",
+        "url": "https://www.tiktok.com/@maisdoqueaconta",
+        "icone": "assets/redes/tiktok.svg"
+      },
+      {
+        "nome": "YouTube",
+        "url": "https://www.youtube.com/@maisdoqueaconta",
+        "icone": "assets/redes/youtube.svg"
+      }
     ],
-    "assinaturas": ["Patricia · economista", "Gabriela Silva · psicóloga · CRP 04/28191"],
+    "assinaturas": [
+      "Patricia · economista",
+      "Gabriela Silva · psicóloga · CRP 04/28191"
+    ],
     "aviso": "Conteúdo educativo. Não é recomendação de investimento nem substitui terapia."
   }
 }

@@ -172,6 +172,18 @@ select.entrada{padding-right:48px;background-image:url("data:image/svg+xml,%3Csv
 .passo{background:var(--papel2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .passo .pl{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;font-weight:600}
 .passo .seta{width:24px;height:24px;border-radius:50%;background:var(--tinta);display:flex;align-items:center;justify-content:center;flex:none}
+.ex{margin-top:4px;padding:14px 16px;background:var(--papel);border-radius:12px;display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:12px;line-height:17px;font-weight:400}
+.ex .ext{font-weight:600}
+.ex .exl{display:flex;flex-direction:column;gap:2px}
+.ex .exr{display:flex;gap:8px;align-items:baseline}
+.ex .exr .pont{flex:1;min-width:12px;border-bottom:2px dotted var(--linha)}
+.ex .exr b{font-weight:600;white-space:nowrap}
+.ex .exn{color:var(--lapis)}
+.passo .exf{font-weight:700}
+.rt-junta{background:var(--tinta);color:var(--papel);padding:36px 24px 40px;display:flex;flex-direction:column;gap:16px}
+.rt-junta .lin{font-family:var(--mono);font-size:12px;font-weight:600;line-height:16px;color:var(--gema)}
+.rt-junta .jt{font-size:20px;line-height:28px;font-weight:600}
+.rt-junta .passo{background:var(--gema);color:var(--tinta)}
 .rt-fecho{background:var(--gema);padding:36px 24px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
 .rt-fecho .frase{font-size:20px;line-height:27px;font-weight:600}
 .redes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -235,6 +247,11 @@ p,li{text-align:left}
   .rt-sec h2{margin:0;font-size:40px;line-height:43px;letter-spacing:-.025em}
   .passo{padding:24px 26px;gap:12px}
   .passo .pl{font-size:13px}
+  .ex{font-size:13px;line-height:19px}
+  .rt-junta{margin-top:8px;border-radius:24px;padding:40px 44px 44px;gap:20px}
+  .rt-junta .lin{font-size:13px}
+  .rt-junta p{font-size:20px;line-height:31px}
+  .rt-junta p.jt{font-size:24px;line-height:34px}
   .rt-fecho{padding:56px 96px 64px}
   .rt-fecho>*{max-width:680px;margin-left:calc(300px + 96px)}
 }
@@ -748,24 +765,40 @@ function telaRetrato() {
   const blocos = env.blocos;
   const faixaTxt = preencher(I.retrato_faixa, {email: env.email});
   const check = () => icone(CHECK, {tam: 14, traco: 3});
-  const resposta = (s) => {
-    const q = pergunta(s.pergunta); const i = q.opcoes.indexOf(E.respostas[s.pergunta]);
-    return (q.no_retrato && q.no_retrato[i]) || E.respostas[s.pergunta];
+  const seta = () => el('span', {class: 'seta', 'aria-hidden': 'true'}, icone(SETA, {cor: '#FFD21F', tam: 12, traco: 3.2}));
+  const exemplo = (x) => {
+    if (!x) return [];
+    const caixa = el('div', {class: 'ex'}, el('span', {class: 'ext', text: x.titulo}));
+    if (x.texto) caixa.append(el('span', {text: x.texto}));
+    (x.linhas || []).forEach(([a, v, n]) => caixa.append(el('div', {class: 'exl'},
+      el('div', {class: 'exr'}, el('span', {text: a}), el('span', {class: 'pont', 'aria-hidden': 'true'}), el('b', {text: v})),
+      n ? el('span', {class: 'exn', text: n}) : [])));
+    return x.fecho ? [caixa, el('p', {class: 'exf', text: x.fecho})] : [caixa];
   };
   const secoes = R.secoes.map((s, k) => {
     const b = R.blocos[blocos[k]];
     return el('section', {class: 'rt-sec'},
-      el('div', {class: 'lin'}, el('span', {text: s.rotulo}), el('span', {text: (k + 1) + '/3'})),
-      el('div', {class: 'resp'}, el('span', {class: 'r1', text: I.retrato_sua_resposta}), el('span', {class: 'r2', text: resposta(s)})),
+      el('div', {class: 'lin'}, el('span', {text: (k + 1) + ' · ' + s.rotulo})),
       el('h2', {text: b.titulo}),
       b.texto.map(t => el('p', {text: t})),
       el('div', {class: 'passo'},
-        el('div', {class: 'pl'}, el('span', {class: 'seta', 'aria-hidden': 'true'}, icone(SETA, {cor: '#FFD21F', tam: 12, traco: 3.2})), el('span', {text: I.retrato_passo})),
-        b.passo.map(t => el('p', {text: t}))));
+        el('div', {class: 'pl'}, seta(), el('span', {text: I.retrato_passo})),
+        b.passo.map(t => el('p', {text: t})),
+        exemplo(b.exemplo),
+        (b.passo_depois || []).map(t => el('p', {text: t}))));
   });
+  // parte 4: junta a situação (pergunta 6) com as compras (pergunta 8)
+  const J = R.juntando, jid = J && J.por_situacao[blocos[0]] ? J.por_situacao[blocos[0]][blocos[2] === 'A1' ? 0 : 1] : null;
+  const junta = jid ? el('section', {class: 'rt-junta'},
+    el('div', {class: 'lin'}, el('span', {text: (R.secoes.length + 1) + ' · ' + J.rotulo})),
+    J.textos[jid].texto.map(t => el('p', {class: 'jt', text: t})),
+    el('div', {class: 'passo'},
+      el('div', {class: 'pl'}, seta(), el('span', {text: J.rotulo_caixa})),
+      J.textos[jid].passo.map(t => el('p', {text: t})))) : [];
   const lateral = el('aside', {class: 'rt-lateral'},
     el('div', {class: 'lat-card'}, el('p', {class: 'lt', text: I.retrato_lateral}),
-      R.secoes.map((s, k) => el('div', {class: 'lat-item'}, el('span', {class: 'a', text: (k + 1) + ' · ' + s.rotulo}), el('span', {class: 'b', text: resposta(s)})))),
+      R.secoes.map((s, k) => el('div', {class: 'lat-item'}, el('span', {class: 'a', text: (k + 1) + ' · ' + s.rotulo}), el('span', {class: 'b', text: R.blocos[blocos[k]].titulo}))),
+      jid ? el('div', {class: 'lat-item'}, el('span', {class: 'a', text: (R.secoes.length + 1) + ' · ' + J.rotulo}), el('span', {class: 'b', text: I.retrato_lateral_junta || J.rotulo_caixa})) : []),
     el('div', {class: 'lat-faixa'}, el('span', {class: 'ok', 'aria-hidden': 'true'}, check()), el('p', {text: faixaTxt})));
   const F = R.fechamento;
   const redes = el('div', {class: 'redes'}, F.redes.map(r => {
@@ -786,7 +819,7 @@ function telaRetrato() {
         el('section', {class: 'rt-intro'},
           el('p', {class: 'saud', text: R.abertura.saudacao}),
           R.abertura.paragrafos.map(t => el('p', {text: t}))),
-        secoes)),
+        secoes, junta)),
     el('footer', {class: 'rt-fecho'},
       el('div', {class: 'duplo', 'aria-hidden': 'true'}),
       el('p', {class: 'frase', text: F.frase}),

@@ -5,6 +5,9 @@
  * Recebe as respostas da página https://maisdoqueaconta.github.io, grava uma linha
  * na aba "respostas", monta o Retrato pelo mapa (6 → S1 a S5, 7 → P1/P2, 8 → A1 a A4)
  * e envia o e-mail em HTML e em texto puro.
+ * Versão 2 do Retrato (07/12/2026): exemplos nos blocos S, partes numeradas sem
+ * "Sua resposta" e a parte 4, "Juntando as respostas" (J1 a J6), escolhida pelas
+ * perguntas 6 e 8. Funciona também com o retrato.json antigo (sem a parte 4).
  *
  * Os textos NÃO ficam aqui: o programa lê textos/perguntas.json e textos/retrato.json
  * do site, os mesmos arquivos que a página usa. Trocar um bloco = editar o arquivo no site.
@@ -85,7 +88,8 @@ function doPost(e) {
     put('whatsapp', String(c.whatsapp || '').replace(/\D/g, '').slice(0, 11));
     linha[COL.aceita_novidades - 1] = c.novidades === true;
     linha[COL.confirma_18 - 1] = true;
-    put('blocos_retrato', blocos.join('+'));
+    const jid = juntandoDe_(blocos, T.R);
+    put('blocos_retrato', (jid ? blocos.concat(jid) : blocos).join('+'));
     put('email_status', status);
     linha[COL.email_tentativas - 1] = 0;
     linha[COL.tempo_resposta_seg - 1] = Number(d.tempo_resposta_seg) || '';
@@ -116,7 +120,7 @@ function enviarLinha_(aba, n, T) {
   const g = k => v[COL[k] - 1];
   const tent = Number(g('email_tentativas')) || 0;
   try {
-    const blocos = String(g('blocos_retrato')).split('+');
+    const blocos = String(g('blocos_retrato')).split('+').slice(0, 3);
     const resp = {p6: g('p6_situacao'), p7: g('p7_organiza'), p8: g('p8_arrependimentos')};
     const msg = montarEmail_(blocos, resp, T);
     MailApp.sendEmail({
@@ -172,28 +176,56 @@ function montarEmail_(blocos, resp, T) {
   const serif = "Georgia,'Times New Roman',serif";
   const sans = 'Arial,Helvetica,sans-serif';
   const p = (txt, extra) => `<p style="margin:0 0 14px;font-family:${serif};font-size:17px;line-height:27px;color:#161513;text-align:left;${extra || ''}">${esc(txt)}</p>`;
-  const rotuloResp = (id) => {
-    const q = P.perguntas.find(x => x.id === id);
-    const i = q.opcoes.indexOf(resp[id]);
-    return (q.no_retrato && q.no_retrato[i]) || resp[id];
+  const caixa = (rotulo, corpo, fundo) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:${fundo || '#F2EDE2'};border-radius:12px;padding:20px 22px 6px;">
+<p style="margin:0 0 8px;font-family:${sans};font-size:12px;line-height:16px;font-weight:bold;letter-spacing:0.04em;color:#161513;">${esc(rotulo)}</p>
+${corpo}
+</td></tr></table>`;
+  // exemplo em linhas simples (sem tabela), como no mockup
+  const exemploHtml = (x) => {
+    if (!x) return '';
+    let s = `<p style="margin:0 0 14px;font-family:${sans};font-size:14px;line-height:22px;color:#161513;"><b>${esc(x.titulo)}</b>`;
+    if (x.texto) s += ' ' + esc(x.texto);
+    (x.linhas || []).forEach(([a, v, n]) => { s += `<br>${esc(a)}: <b>${esc(v)}</b>${n ? ` <span style="color:#5E5A54;">(${esc(n)})</span>` : ''}`; });
+    s += '</p>';
+    if (x.fecho) s += p(x.fecho, 'font-weight:bold;');
+    return s;
   };
+  const exemploTexto = (x) => {
+    if (!x) return '';
+    let s = '\n' + x.titulo + (x.texto ? ' ' + x.texto : '');
+    (x.linhas || []).forEach(([a, v, n]) => { s += `\n- ${a}: ${v}${n ? ' (' + n + ')' : ''}`; });
+    if (x.fecho) s += '\n' + x.fecho;
+    return s + '\n';
+  };
+  const rotuloPasso = (P.interface && P.interface.retrato_passo) || 'Um passo pequeno';
+  const topo = (P.interface && P.interface.retrato_topo) || 'Seu ponto de partida';
 
   let secoes = '', textoSecoes = '';
   R.secoes.forEach((s, k) => {
     const b = R.blocos[blocos[k]];
+    const depois = b.passo_depois || [];
     secoes += `
 <tr><td class="px" style="padding:0 40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:2px dotted #8A857C;padding:32px 0;">
-<p style="margin:0 0 10px;font-family:${sans};font-size:12px;line-height:16px;font-weight:bold;letter-spacing:0.04em;color:#5E5A54;">${k + 1}/3 · ${esc(s.rotulo.toUpperCase())}</p>
-<p style="margin:0 0 14px;font-family:${sans};font-size:14px;line-height:20px;color:#5E5A54;">Sua resposta: <b style="color:#161513;">${esc(rotuloResp(s.pergunta))}</b></p>
+<p style="margin:0 0 10px;font-family:${sans};font-size:12px;line-height:16px;font-weight:bold;letter-spacing:0.04em;color:#5E5A54;">${k + 1} · ${esc(s.rotulo.toUpperCase())}</p>
 <h2 style="margin:4px 0 14px;font-family:${serif};font-size:24px;line-height:30px;font-weight:bold;color:#161513;">${esc(b.titulo)}</h2>
 ${b.texto.map(t => p(t)).join('')}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#F2EDE2;border-radius:12px;padding:20px 22px 6px;">
-<p style="margin:0 0 8px;font-family:${sans};font-size:12px;line-height:16px;font-weight:bold;letter-spacing:0.04em;color:#161513;">Um passo pequeno</p>
-${b.passo.map(t => p(t)).join('')}
-</td></tr></table>
+${caixa(rotuloPasso, b.passo.map(t => p(t)).join('') + exemploHtml(b.exemplo) + depois.map(t => p(t)).join(''))}
 </td></tr></table></td></tr>`;
-    textoSecoes += `\n${k + 1}/3 · ${s.rotulo.toUpperCase()}\nSua resposta: ${rotuloResp(s.pergunta)}\n\n${b.titulo}\n\n${b.texto.join('\n\n')}\n\nUm passo pequeno:\n${b.passo.join('\n\n')}\n`;
+    textoSecoes += `\n${k + 1} · ${s.rotulo.toUpperCase()}\n\n${b.titulo}\n\n${b.texto.join('\n\n')}\n\n${rotuloPasso}:\n${b.passo.join('\n\n')}\n${exemploTexto(b.exemplo)}${depois.length ? '\n' + depois.join('\n\n') + '\n' : ''}`;
   });
+
+  // parte 4: "Juntando as respostas" (só com o retrato.json da versão 2)
+  const J = R.juntando, jid = juntandoDe_(blocos, R);
+  if (jid) {
+    const jt = J.textos[jid], n = R.secoes.length + 1;
+    secoes += `
+<tr><td class="px" style="padding:0 40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:6px double #161513;padding:32px 0;">
+<p style="margin:0 0 10px;font-family:${sans};font-size:12px;line-height:16px;font-weight:bold;letter-spacing:0.04em;color:#5E5A54;">${n} · ${esc(J.rotulo.toUpperCase())}</p>
+${jt.texto.map(t => p(t, 'font-size:19px;line-height:28px;font-weight:bold;')).join('')}
+${caixa(J.rotulo_caixa, jt.passo.map(t => p(t)).join(''))}
+</td></tr></table></td></tr>`;
+    textoSecoes += `\n${n} · ${J.rotulo.toUpperCase()}\n\n${jt.texto.join('\n\n')}\n\n${J.rotulo_caixa}:\n${jt.passo.join('\n\n')}\n`;
+  }
 
   const F = R.fechamento;
   const links = F.redes.map(r => `<a href="${esc(r.url)}" style="color:#161513;text-decoration:underline;">${esc(r.nome)}</a>`).join(' · ');
@@ -205,7 +237,7 @@ ${b.passo.map(t => p(t)).join('')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FBF8F1;">
 <tr><td style="padding:0;"><img src="${SITE}/assets/email-topo.png" width="600" alt="Mais do que a Conta" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
 <tr><td class="px" style="padding:40px 40px 18px;">
-<p style="margin:0 0 16px;font-family:${sans};font-size:13px;line-height:18px;font-weight:bold;color:#5E5A54;">Resultado do formulário</p>
+<p style="margin:0 0 16px;font-family:${sans};font-size:13px;line-height:18px;font-weight:bold;color:#5E5A54;">${esc(topo)}</p>
 <h1 style="margin:0 0 20px;font-family:${serif};font-size:34px;line-height:40px;font-weight:bold;color:#161513;">Seu Retrato do dinheiro</h1>
 ${p(R.abertura.saudacao, 'font-size:20px;line-height:28px;font-style:italic;')}
 ${R.abertura.paragrafos.map(t => p(t)).join('')}
@@ -298,6 +330,16 @@ function blocosPorIndice_(idx, P) {
   return b;
 }
 
+/** Parte 4 do Retrato: J1 a J6, pela situação (pergunta 6) e pelas compras (pergunta 8). */
+function juntandoDe_(blocos, R) {
+  const J = R && R.juntando;
+  if (!J || !blocos || blocos.length < 3) return null;
+  const par = J.por_situacao[blocos[0]];
+  if (!par) return null;
+  const jid = par[blocos[2] === 'A1' ? 0 : 1];
+  return J.textos[jid] ? jid : null;
+}
+
 function recebeuHa_(aba, email, horas) {
   const ult = aba.getLastRow();
   if (ult < 2) return false;
@@ -377,7 +419,7 @@ function configurar() {
   SpreadsheetApp.getActive().toast('Pronto: abas e gatilhos criados.');
 }
 
-/** Envia um Retrato de exemplo (S3 + P2 + A3) para o seu próprio e-mail. */
+/** Envia um Retrato de exemplo (S3 + P2 + A3, com a parte 4 = J4) para o seu próprio e-mail. */
 function testarEnvio() {
   const T = textos_();
   const resp = {p6: 'Pago tudo, mas chego no fim do mês no zero', p7: 'Com alguém (cônjuge, família)', p8: '3 a 5'};

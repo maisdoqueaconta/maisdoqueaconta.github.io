@@ -1,9 +1,9 @@
 {
-  "versao": "2026-11-30b",
-  "nota": "Perguntas, opções e textos da interface (aprovados pela Ju em 29 e 30/11; ficha técnica, seções 6 e 8). Nos títulos, o que está entre *asteriscos* aparece em itálico. A ordem das opções das perguntas 6, 7 e 8 decide o bloco do Retrato: não troque a ordem.",
+  "versao": "2026-12-07",
+  "nota": "Perguntas, opções e textos da interface (aprovados pela Ju em 29 e 30/11 e, na abertura e no Retrato, em 07/12; ficha técnica, seções 6 e 8). Nos títulos, o que está entre *asteriscos* aparece em itálico. A ordem das opções das perguntas 6, 7 e 8 decide o bloco do Retrato: não troque a ordem.",
   "interface": {
-    "abertura_titulo": "Responda e receba seu *Retrato do dinheiro*",
-    "abertura_apoio": "Perguntas sobre como o dinheiro anda hoje. Suas respostas ajudam a gente a fazer conteúdos mais próximos do que você vive. No fim, você recebe o seu Retrato do dinheiro, na tela e por e-mail.",
+    "abertura_titulo": "Por onde começar com o seu *dinheiro?*",
+    "abertura_apoio": "São 11 perguntas. No fim, você recebe o seu Retrato do dinheiro, na tela e por e-mail: três passos pequenos para a sua semana e qual deles fazer primeiro. Suas respostas também ajudam a gente a fazer conteúdos mais próximos do que você vive.",
     "abertura_notinha": [
       [
         "Perguntas",
@@ -12,10 +12,6 @@
       [
         "Tempo",
         "3 min"
-      ],
-      [
-        "CPF ou dados de banco",
-        "não pedimos"
       ],
       [
         "Retrato",
@@ -47,13 +43,13 @@
     "enviando_copia": "Uma cópia vai para {email}",
     "sem_internet_titulo": "Sem internet *agora*",
     "sem_internet_texto": "Suas respostas não foram enviadas, mas continuam guardadas aqui. Quando a internet voltar, toque em Tentar de novo.",
-    "retrato_topo": "Resultado do formulário",
+    "retrato_topo": "Seu ponto de partida",
     "retrato_titulo": "Seu Retrato *do dinheiro*",
     "retrato_faixa": "Uma cópia foi para {email}. Se não aparecer, olhe o spam e a aba Promoções.",
-    "retrato_lateral": "Suas 3 respostas",
-    "retrato_sua_resposta": "Sua resposta",
+    "retrato_lateral": "Por onde começar",
     "retrato_passo": "Um passo pequeno",
-    "prototipo": "Protótipo para teste: nada é salvo e nenhum e-mail é enviado."
+    "prototipo": "Protótipo para teste: nada é salvo e nenhum e-mail é enviado.",
+    "retrato_lateral_junta": "Comece pelo passo 1"
   },
   "erros": {
     "confirmacao": "Para começar, confirme que tem 18 anos ou mais.",
